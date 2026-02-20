@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Pro 2026</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; text-align: center; padding: 40px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: inline-block; min-width: 350px; }
+        h1 { color: #333; margin-bottom: 20px; }
+        .input-group { margin-bottom: 15px; }
+        input { padding: 12px; width: 200px; border: 2px solid #ddd; border-radius: 8px; outline: none; transition: 0.3s; }
+        input:focus { border-color: #28a745; }
+        button { padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; margin: 5px; }
+        .btn-add { background: #28a745; color: white; }
+        .btn-add:hover { background: #218838; }
+        .btn-calculate { background: #007bff; color: white; width: 100%; margin-top: 10px; }
+        .btn-calculate:hover { background: #0069d9; }
+        .btn-reset { background: #dc3545; color: white; font-size: 12px; padding: 5px 10px; }
+        #daftarBelanja { text-align: left; margin: 20px 0; padding: 10px; background: #f8f9fa; border-radius: 8px; min-height: 50px; max-height: 200px; overflow-y: auto; }
+        #hasil { margin-top: 20px; padding: 15px; border-radius: 8px; text-align: left; line-height: 1.6; display: none; background: #d4edda; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🛒 MESIN KASIR TOKO HAFIS</h1>
+        
+        <div class="input-group">
+            <p>Masukkan Harga Barang:</p>
+            <input type="number" id="inputHarga" placeholder="Contoh: 50000">
+            <button class="btn-add" onclick="tambahKeKeranjang()">Tambah</button>
+        </div>
+
+        <div id="daftarBelanja">
+            <small style="color: #888;">Keranjang kosong...</small>
+        </div>
+
+        <div class="input-group">
+            <label>
+                <input type="checkbox" id="checkMember" style="width: auto;"> Saya adalah Member
+            </label>
+        </div>
+
+        <button class="btn-calculate" onclick="hitungFinal()">Selesai & Bayar</button>
+        <button class="btn-reset" onclick="resetKasir()">Reset</button>
+
+        <div id="hasil"></div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
